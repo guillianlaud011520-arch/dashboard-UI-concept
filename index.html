@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard UI Concept | Guillian Laud</title>
+    <meta
+      name="description"
+      content="An interactive analytics dashboard UI concept with charts, KPIs, and a responsive layout."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+          <a class="brand" href="../index.html">
+            <span class="brand-mark">GL</span>
+            <span class="brand-text">Laudboard</span>
+          </a>
+          <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <p class="nav-group-label">Menu</p>
+          <a class="nav-item active" data-view="overview" href="#overview">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-item" data-view="analytics" href="#analytics">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>Analytics</span>
+          </a>
+          <a class="nav-item" data-view="customers" href="#customers">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Customers</span>
+          </a>
+          <a class="nav-item" data-view="orders" href="#orders">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span>Orders</span>
+            <span class="nav-badge">12</span>
+          </a>
+          <a class="nav-item" data-view="messages" href="#messages">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+            <span>Messages</span>
+          </a>
+
+          <p class="nav-group-label">General</p>
+          <a class="nav-item" data-view="settings" href="#settings">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span>Settings</span>
+          </a>
+          <a class="nav-item" data-view="help" href="#help">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+            <span>Help Center</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <a class="back-portfolio" href="../index.html">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span>Back to Portfolio</span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <!-- Main -->
+      <div class="main">
+        <!-- Topbar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <div class="page-title">
+              <h1 id="viewTitle">Overview</h1>
+              <p id="viewSubtitle">Welcome back, Guillian — here's what's happening today.</p>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="search">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" placeholder="Search anything…" aria-label="Search" />
+            </div>
+
+            <button class="icon-btn has-dot" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </button>
+
+            <div class="user-chip">
+              <img src="../assets/profile.jpg" alt="Guillian Laud" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <span class="user-avatar-fallback">GL</span>
+              <div class="user-meta">
+                <strong>Guillian Laud</strong>
+                <span>Admin</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <main class="content" id="content">
+          <!-- KPI Cards -->
+          <section class="kpi-grid" aria-label="Key metrics">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Revenue</span>
+                <span class="kpi-icon kpi-icon-cyan">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </span>
+              </div>
+              <p class="kpi-value" data-count="84230" data-prefix="$">$0</p>
+              <p class="kpi-trend up">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 11-11"/><path d="M17 6H8"/><path d="M17 6v9"/></svg>
+                +12.4% <span>vs last month</span>
+              </p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Active Users</span>
+                <span class="kpi-icon kpi-icon-pink">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+              </div>
+              <p class="kpi-value" data-count="18240">0</p>
+              <p class="kpi-trend up">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 11-11"/><path d="M17 6H8"/><path d="M17 6v9"/></svg>
+                +8.1% <span>vs last month</span>
+              </p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Orders</span>
+                <span class="kpi-icon kpi-icon-violet">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </span>
+              </div>
+              <p class="kpi-value" data-count="1248">0</p>
+              <p class="kpi-trend down">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 7-11 11"/><path d="M7 7h11"/><path d="M7 7v11"/></svg>
+                -2.3% <span>vs last month</span>
+              </p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Conversion Rate</span>
+                <span class="kpi-icon kpi-icon-amber">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </span>
+              </div>
+              <p class="kpi-value" data-count="7.4" data-suffix="%" data-decimals="1">0%</p>
+              <p class="kpi-trend up">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 11-11"/><path d="M17 6H8"/><path d="M17 6v9"/></svg>
+                +1.2% <span>vs last month</span>
+              </p>
+            </article>
+          </section>
+
+          <!-- Charts row -->
+          <section class="charts-row">
+            <article class="panel panel-area">
+              <div class="panel-head">
+                <div>
+                  <h2>Revenue Overview</h2>
+                  <p>Monthly revenue performance</p>
+                </div>
+                <div class="segmented" id="rangeToggle" role="tablist" aria-label="Time range">
+                  <button class="seg-btn" data-range="7d" role="tab">7D</button>
+                  <button class="seg-btn active" data-range="30d" role="tab" aria-selected="true">30D</button>
+                  <button class="seg-btn" data-range="12m" role="tab">12M</button>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="areaChart" aria-label="Revenue area chart"></canvas>
+              </div>
+            </article>
+
+            <article class="panel panel-donut">
+              <div class="panel-head">
+                <div>
+                  <h2>Traffic Sources</h2>
+                  <p>Where visitors come from</p>
+                </div>
+              </div>
+              <div class="chart-wrap chart-wrap-donut">
+                <canvas id="donutChart" aria-label="Traffic sources donut chart"></canvas>
+              </div>
+              <ul class="legend" id="donutLegend"></ul>
+            </article>
+          </section>
+
+          <!-- Secondary row -->
+          <section class="secondary-row">
+            <article class="panel panel-bar">
+              <div class="panel-head">
+                <div>
+                  <h2>Sales by Category</h2>
+                  <p>Top performing product groups</p>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="barChart" aria-label="Sales by category bar chart"></canvas>
+              </div>
+            </article>
+
+            <article class="panel panel-goals">
+              <div class="panel-head">
+                <div>
+                  <h2>Monthly Goals</h2>
+                  <p>Progress toward targets</p>
+                </div>
+              </div>
+              <ul class="goal-list">
+                <li>
+                  <div class="goal-top"><span>New Customers</span><strong>1,240 / 1,500</strong></div>
+                  <div class="bar"><span style="width:82%"></span></div>
+                </li>
+                <li>
+                  <div class="goal-top"><span>Revenue Target</span><strong>$84k / $100k</strong></div>
+                  <div class="bar"><span style="width:84%"></span></div>
+                </li>
+                <li>
+                  <div class="goal-top"><span>Support Tickets</span><strong>312 / 400</strong></div>
+                  <div class="bar"><span style="width:78%"></span></div>
+                </li>
+                <li>
+                  <div class="goal-top"><span>Product Reviews</span><strong>560 / 800</strong></div>
+                  <div class="bar"><span style="width:70%"></span></div>
+                </li>
+              </ul>
+            </article>
+          </section>
+
+          <!-- Transactions table -->
+          <section class="panel panel-table">
+            <div class="panel-head">
+              <div>
+                <h2>Recent Transactions</h2>
+                <p>Latest orders across your store</p>
+              </div>
+              <div class="table-filter">
+                <button class="chip active" data-filter="all">All</button>
+                <button class="chip" data-filter="paid">Paid</button>
+                <button class="chip" data-filter="pending">Pending</button>
+                <button class="chip" data-filter="failed">Failed</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-sort="id">Order</th>
+                    <th data-sort="customer">Customer</th>
+                    <th data-sort="date">Date</th>
+                    <th data-sort="amount">Amount</th>
+                    <th data-sort="status">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="txnBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
